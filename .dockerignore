@@ -1,0 +1,10 @@
+# .dockerignore
+.git
+.qodo
+.env
+vendor
+bin
+tmp
+*.md
+docker-compose.yml
+Dockerfile

@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "click_url": "https://example.com/campaign1",
+    "price": 1.50,
+    "targeting": {
+      "countries": ["US", "GB"],
+      "browsers": ["Chrome", "Firefox"]
+    }
+  },
+  {
+    "id": 2,
+    "click_url": "https://example.com/campaign2",
+    "price": 2.00,
+    "targeting": {
+      "countries": ["UA", "DE"],
+      "browsers": ["Safari"]
+    }
+  },
+  {
+    "id": 3,
+    "click_url": "https://example.com/campaign3",
+    "price": 2.50,
+    "targeting": {
+      "countries": ["US"],
+      "browsers": ["Chrome"]
+    }
+  },
+  {
+    "id": 4,
+    "click_url": "https://google.com",
+    "price": 0.10,
+    "comment": "Запасная кампания для локальных тестов (IP 127.0.0.1)",
+    "targeting": {
+      "countries": [""],
+      "browsers": []
+    }
+  }
+]

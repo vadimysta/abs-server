@@ -1,0 +1,7 @@
+with-expecter: true
+packages:
+  adserver/internal/domain:
+    config:
+      all: true
+      outpkg: mocks
+      dir: internal/mocks

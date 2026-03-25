@@ -1,0 +1,138 @@
+basePath: /
+definitions:
+  domain.Campaign:
+    properties:
+      click_url:
+        type: string
+      clicks:
+        type: integer
+      id:
+        type: integer
+      price:
+        type: number
+      targeting:
+        $ref: '#/definitions/domain.Targeting'
+    type: object
+  domain.Targeting:
+    properties:
+      browsers:
+        items:
+          type: string
+        type: array
+      countries:
+        items:
+          type: string
+        type: array
+    type: object
+info:
+  contact:
+    name: Poltava1717
+  description: High-performance Ad Redirect Microservice.
+  title: Ad Server API
+  version: "1.0"
+paths:
+  /:
+    get:
+      description: Returns a simple message to check if the server is running.
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: Ad Redirect Server is Running!
+          schema:
+            type: string
+      summary: Service Status
+  /campaigns:
+    post:
+      consumes:
+      - application/json
+      description: Adds a new campaign to the database.
+      parameters:
+      - description: Campaign Object
+        in: body
+        name: campaign
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Campaign'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/domain.Campaign'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - AdminKey: []
+      summary: Create Campaign
+  /campaigns/{id}:
+    delete:
+      description: Removes a campaign from the database by its ID.
+      parameters:
+      - description: Campaign ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - AdminKey: []
+      summary: Delete Campaign
+  /r:
+    get:
+      description: Selects the best campaign for the user and redirects them to the
+        click URL.
+      parameters:
+      - description: ISO Country Code Override (e.g. US, UA)
+        in: query
+        name: country
+        type: string
+      - description: Browser Name Override (e.g. Chrome, Firefox)
+        in: query
+        name: browser
+        type: string
+      responses:
+        "204":
+          description: No matching campaign found
+        "302":
+          description: Redirecting to Offer...
+          headers:
+            Location:
+              description: The winning campaign's URL
+              type: string
+          schema:
+            type: string
+      summary: Perform Ad Redirect
+  /stats:
+    get:
+      description: Returns a list of all active campaigns with their current click
+        counts and targeting.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/domain.Campaign'
+            type: array
+      summary: Campaign Statistics
+securityDefinitions:
+  AdminKey:
+    in: header
+    name: X-Admin-Key
+    type: apiKey
+swagger: "2.0"
